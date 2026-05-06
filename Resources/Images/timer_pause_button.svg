@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 60 60" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g id="Pause-button" serif:id="Pause button" transform="matrix(0.232755,0,0,0.232755,-60.768785,-507.789087)">
+        <g transform="matrix(1.140156,0,0,1.140156,-54.651001,1717.289516)">
+            <circle cx="389.93" cy="520.28" r="113.007" style="fill:white;fill-opacity:0;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,186.823277,260.233639)">
+            <rect x="156.052" y="1991.008" width="32.85" height="118.496" style="fill:white;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,248.083371,260.233639)">
+            <rect x="156.052" y="1991.008" width="32.85" height="118.496" style="fill:white;"/>
+        </g>
+    </g>
+</svg>

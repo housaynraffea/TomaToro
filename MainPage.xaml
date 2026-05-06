@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+             x:Class="TomaToro.MainPage"
+             Shell.NavBarIsVisible="False"
+             Title="TomaToro">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="15,0"
+            Spacing="5">
+
+            <BoxView
+                HeightRequest="60"
+                BackgroundColor="Transparent"/>
+
+            <Label x:Name="lbSessionCounter"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   FontSize="48"/>
+            <Label x:Name="lbSessionType"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   FontSize="30"/>
+
+            <BoxView HeightRequest="60" BackgroundColor="Transparent"/>
+
+            <Grid HorizontalOptions="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <skia:SKCanvasView x:Name="progressCanvas"
+                    Grid.Column="0"
+                    WidthRequest="250"
+                    HeightRequest="250"
+                    PaintSurface="OnPaintSurface" />
+                <Label
+                    x:Name="lbTimer"
+                    Grid.Column="0"
+                    HorizontalOptions="Center"
+                    Text="00:00"
+                    FontSize="64"
+                    Margin="0, 80, 0, 0"/>
+            </Grid>
+
+            <BoxView HeightRequest="30" BackgroundColor="Transparent"/>
+
+            <Grid HorizontalOptions="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Image
+                    Aspect="AspectFit"
+                    Grid.Column="0"
+                    HeightRequest="90"
+                    Source="timer_button_background.png"/>
+                
+                <!-- Start/Stop timer -->
+                <ImageButton
+                    x:Name="TimerBtn"
+                    SemanticProperties.Hint="Start/Stop the timer"
+                    Clicked="OnTimerBtnClicked"
+                    Grid.Column="0"
+                    HeightRequest="85"
+                    WidthRequest="85"
+                    CornerRadius="100"
+                    Source="timer_start_button.png"
+                    Margin="0, 0, 90, 0"/>
+
+                <!-- Skip Session -->
+                <ImageButton
+                    x:Name="SkipSessionBtn"
+                    SemanticProperties.Hint="Skip the current session/break"
+                    Clicked="OnSkipSessionBtnClicked"
+                    Grid.Column="0"
+                    HeightRequest="85"
+                    WidthRequest="85"
+                    CornerRadius="100"
+                    Source="timer_skip_button.png"
+                    Margin="90, 0, 0, 0"/>
+
+                <!-- Settings -->
+                <ImageButton
+                    x:Name="SettingsBtn"
+                    SemanticProperties.Hint="Open App Settings"
+                    Clicked="OnSettingsBtnClicked"
+                    Grid.Column="1"
+                    HeightRequest="90"
+                    WidthRequest="90"
+                    CornerRadius="100"
+                    Source="timer_settings_button.png"
+                    Margin="10, 0, 0, 0"/>
+            </Grid>
+
+            
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:controls="clr-namespace:Maui.ColorPicker;assembly=Maui.ColorPicker"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TomaToro.SettingsPage"
+             Shell.NavBarIsVisible="False"
+             Title="Settings">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="15,0"
+            Spacing="5">
+
+            <BoxView
+                HeightRequest="20"
+                BackgroundColor="Transparent"/>
+
+            <Label
+                Text="Time (minutes)"
+                HorizontalOptions="Center"/>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Study -->
+                <Label
+                    Text="Study"
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    HorizontalOptions="Center"/>
+                <Entry 
+                    x:Name="txtStudyTimer"
+                    Grid.Column="0"
+                    Grid.Row="2"
+                    Placeholder="Study"
+                    Keyboard="Numeric"
+                    Text="25"
+                    SemanticProperties.Hint="How long a study session should be"/>
+
+                <!-- Short Break -->
+                <Label
+                    Text="Short Break"
+                    Grid.Column="1"
+                    Grid.Row="0"
+                    HorizontalOptions="Center"/>
+                <Entry 
+                    x:Name="txtShortBreakTimer"
+                    Grid.Column="1"
+                    Grid.Row="2"
+                    Placeholder="Short Break"
+                    Keyboard="Numeric"
+                    Text="5"
+                    SemanticProperties.Hint="How long a short break should be between study sessions"/>
+
+                <!-- Long Break -->
+                <Label
+                    Text="Long Break"
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    HorizontalOptions="Center"/>
+                <Entry
+                    x:Name="txtLongBreakTimer"
+                    Grid.Column="2"
+                    Grid.Row="2"
+                    Placeholder="Long Break"
+                    Keyboard="Numeric"
+                    Text="10"
+                    SemanticProperties.Hint="How long a long break should be after a study interval"/>
+            </Grid>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="15"/>
+                    <RowDefinition Height="50"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Long Break Interval -->
+                <Label
+                    Text="Long Break Interval"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    VerticalOptions="Center"/>
+                <Entry
+                    x:Name="txtLongBreakInterval"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Placeholder="Interval"
+                    Keyboard="Numeric"
+                    Text="4"
+                    SemanticProperties.Hint="How many study sessions before a long break"
+                    HorizontalOptions="End"/>
+
+                <!-- Auto-start next study session -->
+                <Label
+                    Text="Auto-start next study session"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    VerticalOptions="Center"/>
+                <Switch
+                    x:Name="swAutoStartNextStudy"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    HorizontalOptions="End"/>
+
+                <!-- Auto-start next break -->
+                <Label
+                    Text="Auto-start next break"
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    VerticalOptions="Center"/>
+
+                <Switch
+                    x:Name="swAutoStartNextBreak"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    HorizontalOptions="End"/>
+
+                <!-- Study Background Color -->
+                <Label 
+                    Text="Study Background Color"
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    VerticalOptions="Center"/>
+
+                <controls:ColorPicker
+                    x:Name="studyBackgroundColor"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    PickedColor="#00DDFF"
+                    HorizontalOptions="End"/>
+                
+                <!-- Break Background Color -->
+                <Label
+                    Text="Break Background Color"
+                    Grid.Row="5"
+                    Grid.Column="0"
+                    VerticalOptions="Center"/>
+
+                <controls:ColorPicker
+                    x:Name="breakBackgroundColor"
+                    Grid.Row="5"
+                    Grid.Column="1"
+                    PickedColor="#FF0000"
+                    HorizontalOptions="End"/>
+            </Grid>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Notification type -->
+                <Label
+                    Text="Notification type"
+                    VerticalOptions="Center"
+                    Grid.Row="0"
+                    Grid.Column="0"/>
+                <Picker 
+                    x:Name="pkNotificationType"
+                    Title="Notification type"
+                    WidthRequest="100"
+                    HorizontalTextAlignment="Center"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    HorizontalOptions="End">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Regular</x:String>
+                            <x:String>Progressive</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </Grid>
+
+            <BoxView
+                HeightRequest="25"
+                BackgroundColor="Transparent"/>
+
+            <!-- Restore default settings -->
+            <Button
+                x:Name="RestoreDefaultSettings"
+                Text="Restore default settings"
+                TextColor="Black"
+                BackgroundColor="White"
+                SemanticProperties.Hint="Restore default settings"
+                Clicked="OnRestoreDefaultSettingsClicked"/>
+
+            <!-- Back -->
+            <Button
+                x:Name="BackBtn"
+                Text="Back"
+                TextColor="Black"
+                BackgroundColor="White"
+                SemanticProperties.Hint="Go back to the main page"
+                Clicked="OnBackBtnClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -15,6 +15,6 @@ After a session ends, a notification will pop up, announcing that the session ha
 Note that some of the changes from the settings will take effect after the current session ends. The app's timer will not change for the current session according to what duration you set one of the states to.
 
 ### NuGet packages used:
-  - nor0x.Maui.ColorPicker (For the colorpicker in the settings page)
+  - nor0x.Maui.ColorPicker (For the ColorPicker in the settings page)
   - Plugin.LocalNotifications (For general notification-handling)
   - SkiaSharp (To draw the circle representing the app's timer in the main page)

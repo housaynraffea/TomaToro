@@ -476,28 +476,23 @@ namespace TomaToro
         {
             base.OnAppearing();
             UpdateSessionProgress();
+            await UpdateNotifications();
 
-            // the progressive bar will still appear if we've changed the notification to regular mid-session
-            if (selectedNotificationType == (int)SELECTED_NOTIFICATION_TYPE.Regular)
-            {
-                CancelScheduledNotification(progressiveNotificationId);
-
-                if (timer.IsRunning)
-                {
-                    await ScheduleNotification(regularNotificationId, scheduledEndTime);
-                }
-            }
-            
             await LocalNotificationCenter.Current.RequestNotificationPermission();
 
             //Debug.WriteLine($"(is notification permission allowed?): {await LocalNotificationCenter.Current.RequestNotificationPermission()}");
         }
 
+        // not sure if this is needed
         protected override async void OnDisappearing()
         {
             base.OnDisappearing();
             UpdateSessionProgress();
+            await UpdateNotifications();
+        }
 
+        async Task UpdateNotifications()
+        {
             if (selectedNotificationType == (int)SELECTED_NOTIFICATION_TYPE.Regular)
             {
                 CancelScheduledNotification(progressiveNotificationId);

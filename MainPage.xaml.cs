@@ -492,5 +492,21 @@ namespace TomaToro
 
             //Debug.WriteLine($"(is notification permission allowed?): {await LocalNotificationCenter.Current.RequestNotificationPermission()}");
         }
+
+        protected override async void OnDisappearing()
+        {
+            base.OnDisappearing();
+            UpdateSessionProgress();
+
+            if (selectedNotificationType == (int)SELECTED_NOTIFICATION_TYPE.Regular)
+            {
+                CancelScheduledNotification(progressiveNotificationId);
+
+                if (timer.IsRunning)
+                {
+                    await ScheduleNotification(regularNotificationId, scheduledEndTime);
+                }
+            }
+        }
     }
 }

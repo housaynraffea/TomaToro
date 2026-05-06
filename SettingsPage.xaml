@@ -206,7 +206,7 @@
             <!-- Back -->
             <Button
                 x:Name="BackBtn"
-                Text="Back"
+                Text="Save"
                 TextColor="Black"
                 BackgroundColor="White"
                 SemanticProperties.Hint="Go back to the main page"

@@ -12,7 +12,7 @@ After a session ends, a notification will pop up, announcing that the session ha
   - Setting the color of the background according to which session state that is currently active
   - Setting the notification type to whether the user wants to view a 'progress bar'-like notification that updates every tick, or a regular scheduled notification
 
-Note that some of the changes from the settings will take effect after the current session ends. The app's timer will not change for the current session according to what duration you set one of the states to.
+Note that some of the changes from the settings will take effect after the current session ends. The app's timer will not change for the current session according to what duration you set one of the states to (because it is already active; changing something might break it).
 
 ### NuGet packages used:
   - nor0x.Maui.ColorPicker (For the ColorPicker in the settings page)

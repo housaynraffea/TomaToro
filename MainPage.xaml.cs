@@ -445,7 +445,7 @@ namespace TomaToro
             using var progressPaint = new SKPaint
             {
                 Style = SKPaintStyle.Stroke,
-                Color = SKColors.White,
+                Color = (SKColor) new SKColorF(255, 255, 255, 0.75f),
                 StrokeWidth = 12,
                 StrokeCap = SKStrokeCap.Square,
                 IsAntialias = true

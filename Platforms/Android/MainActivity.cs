@@ -20,10 +20,11 @@ namespace TomaToro
                     Id = "tomatoro_channel",
                     Name = "TomaToro Notifications",
                     Description = "TomaToro session notifications",
-                    Importance = AndroidImportance.High
+                    Importance = AndroidImportance.Low
                 }
             });
             
+            // hide android's navigation bar
             Window.DecorView.SystemUiFlags = 
                 SystemUiFlags.HideNavigation |
                 SystemUiFlags.ImmersiveSticky | 

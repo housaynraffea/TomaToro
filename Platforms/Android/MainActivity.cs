@@ -20,8 +20,9 @@ namespace TomaToro
                     Id = "tomatoro_channel",
                     Name = "TomaToro Notifications",
                     Description = "TomaToro session notifications",
-                    Importance = AndroidImportance.Max // dont know if max is good for an app like this
-                }
+                    Importance = AndroidImportance.High, // dont know if max is good for an app like this
+                    EnableSound = true,
+                },
             });
             
             // hide android's navigation bar

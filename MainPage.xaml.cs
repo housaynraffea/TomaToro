@@ -359,7 +359,11 @@ namespace TomaToro
                 Android = new AndroidOptions
                 {
                     ChannelId = "tomatoro_channel",
-                    Priority = AndroidPriority.Max // please make some noise please
+                    Priority = AndroidPriority.Max, // please make some noise please
+                    IconSmallName =
+                    {
+                        ResourceName = "icon_notification",
+                    },
                 },
                 Schedule = new NotificationRequestSchedule
                 {
@@ -409,6 +413,10 @@ namespace TomaToro
                     {
                         Progress = remaining,
                         Max = max
+                    },
+                    IconSmallName =
+                    {
+                        ResourceName = "icon_notification",
                     },
                     Priority = AndroidPriority.Low // shhhhhhh...
                 }

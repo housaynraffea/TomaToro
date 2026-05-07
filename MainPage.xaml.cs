@@ -479,17 +479,29 @@ namespace TomaToro
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+            UpdateSessionProgress();
             await UpdateNotifications();
+
+            if (!timer.IsRunning && timeRemaining > TimeSpan.Zero) // hacky fix
+            {
+                UpdateSessionText(" (PAUSED)");
+            }
 
             await LocalNotificationCenter.Current.RequestNotificationPermission();
 
             //Debug.WriteLine($"(is notification permission allowed?): {await LocalNotificationCenter.Current.RequestNotificationPermission()}");
         }
 
-        // not sure if this is needed
         protected override async void OnDisappearing()
         {
             base.OnDisappearing();
+            UpdateSessionProgress();
+
+            if (!timer.IsRunning && timeRemaining > TimeSpan.Zero)
+            {
+                UpdateSessionText(" (PAUSED)");
+            }
+
             await UpdateNotifications();
         }
 

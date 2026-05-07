@@ -93,8 +93,6 @@ namespace TomaToro
             }
 
             AdvanceToNextSession();
-            UpdateSessionProgress();
-            progressCanvas.InvalidateSurface();
         }
 
         async void OnSettingsBtnClicked(object? sender, EventArgs e)
@@ -120,7 +118,13 @@ namespace TomaToro
         void OnTick()
         {
             timeRemaining = scheduledEndTime - DateTime.Now;
-            
+
+            if (timeRemaining <= TimeSpan.Zero)
+            {
+                EndSession();
+                return; // skip
+            }
+
             if (selectedNotificationType == (int)SELECTED_NOTIFICATION_TYPE.Progressive)
             {
                 _ = ScheduleProgressingNotification(progressiveNotificationId);
@@ -128,11 +132,6 @@ namespace TomaToro
             
             ShowSessionProgress();
             progressCanvas.InvalidateSurface();
-
-            if (timeRemaining <= TimeSpan.Zero)
-            {
-                EndSession();
-            }
         }
 
         void EndSession()
@@ -242,13 +241,13 @@ namespace TomaToro
 
         void ShowSessionProgress()
         {
-            if (!timer.IsRunning)
+            if (timer.IsRunning || timeRemaining > TimeSpan.Zero) // weird fix?
             {
-                lbTimer.Text = $"{currentMinutes:00}:00";
+                lbTimer.Text = $"{(int)timeRemaining.TotalMinutes:00}:{timeRemaining.Seconds:00}";
             }
             else
             {
-                lbTimer.Text = $"{(int)timeRemaining.TotalMinutes:00}:{timeRemaining.Seconds:00}";
+                lbTimer.Text = $"{currentMinutes:00}:00";
             }
 
             UpdateSessionText();
@@ -276,19 +275,20 @@ namespace TomaToro
         }
         void AdvanceToNextSession()
         {
+            if (selectedNotificationType == (int)SELECTED_NOTIFICATION_TYPE.Progressive)
+            {
+                CancelScheduledNotification(progressiveNotificationId);
+            }
+
             timeRemaining = TimeSpan.Zero;
 
             if (progress == (int)PROGRESS.Study)
             {
                 progress += 1;
 
+                UpdateSessionProgress();
                 if (autoStartNextBreak)
                 {
-                    if (selectedNotificationType == (int)SELECTED_NOTIFICATION_TYPE.Progressive)
-                    {
-                        CancelScheduledNotification(progressiveNotificationId);
-                    }
-
                     StartTimer();
                 }
             }
@@ -298,18 +298,14 @@ namespace TomaToro
                 currentStudyCounter++;
                 progress = 1;
 
+                UpdateSessionProgress();
                 if (autoStartNextStudy)
                 {
-                    if (selectedNotificationType == (int)SELECTED_NOTIFICATION_TYPE.Progressive)
-                    {
-                        CancelScheduledNotification(progressiveNotificationId);
-                    }
-
                     StartTimer();
                 }
             }
 
-            UpdateSessionProgress();
+            progressCanvas.InvalidateSurface();
         }
 
         void UpdateBackground()
@@ -325,7 +321,7 @@ namespace TomaToro
             else
             {
                 backgroundColor = "BreakBackgroundColor";
-                defaultBackgroundColor = "FF0000";
+                defaultBackgroundColor = "#FF0000";
             }
 
             if (Color.TryParse(Preferences.Get(backgroundColor, defaultBackgroundColor), out Color color))
@@ -358,7 +354,7 @@ namespace TomaToro
                 Description = description,
                 Android = new AndroidOptions
                 {
-                    ChannelId = "tomatoro_channel",
+                    ChannelId = "tomatoro_channel_regular",
                     Priority = AndroidPriority.Max, // please make some noise please
                     IconSmallName =
                     {
@@ -408,7 +404,7 @@ namespace TomaToro
                 Description = description,
                 Android = new AndroidOptions
                 {
-                    ChannelId = "tomatoro_channel",
+                    ChannelId = "tomatoro_channel_progressive",
                     ProgressBar = new AndroidProgressBar
                     {
                         Progress = remaining,
@@ -449,6 +445,8 @@ namespace TomaToro
             float cy = e.Info.Height / 2f;
             float radius = Math.Min(cx, cy) - 10;
 
+            var rect = new SKRect(cx - radius, cy - radius, cx + radius, cy + radius);
+
             // progress arc
             using var progressPaint = new SKPaint
             {
@@ -458,10 +456,7 @@ namespace TomaToro
                 StrokeCap = SKStrokeCap.Square,
                 IsAntialias = true
             };
-            var rect = new SKRect(cx - radius, cy - radius, cx + radius, cy + radius);
 
-            using var path = new SKPath();
-            
             float totalSeconds = currentMinutes * 60f;
             float remainingSeconds;
 
@@ -475,7 +470,8 @@ namespace TomaToro
             }
 
             float arcProgress = remainingSeconds / totalSeconds;
-            
+
+            using var path = new SKPath();
             path.AddArc(rect, -90, -360 * arcProgress);
             canvas.DrawPath(path, progressPaint);
         }
@@ -483,7 +479,6 @@ namespace TomaToro
         protected override async void OnAppearing()
         {
             base.OnAppearing();
-            UpdateSessionProgress();
             await UpdateNotifications();
 
             await LocalNotificationCenter.Current.RequestNotificationPermission();
@@ -495,7 +490,6 @@ namespace TomaToro
         protected override async void OnDisappearing()
         {
             base.OnDisappearing();
-            UpdateSessionProgress();
             await UpdateNotifications();
         }
 

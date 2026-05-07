@@ -13,16 +13,29 @@ namespace TomaToro
         protected override void OnCreate(Bundle? savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
+
+            var regularNotification = new AndroidNotificationChannelRequest
+            {
+                Id = "tomatoro_channel_regular",
+                Name = "TomaToro notification (regular)",
+                Description = "TomaToro notification channel for the regular notification",
+                Importance = AndroidImportance.High,
+                EnableSound = true,
+            };
+
+            var progressiveNotification = new AndroidNotificationChannelRequest
+            {
+                Id = "tomatoro_channel_progressive",
+                Name = "TomaToro notification (progressive)",
+                Description = "TomaToro notification channel for the progressive notification",
+                Importance = AndroidImportance.Low,
+                EnableSound = false, // SHHHHHHHH...!!
+            };
+
             LocalNotificationCenter.CreateNotificationChannels(new List<AndroidNotificationChannelRequest>
             {
-                new AndroidNotificationChannelRequest
-                {
-                    Id = "tomatoro_channel",
-                    Name = "TomaToro Notifications",
-                    Description = "TomaToro session notifications",
-                    Importance = AndroidImportance.High, // dont know if max is good for an app like this
-                    EnableSound = true,
-                },
+                regularNotification,
+                progressiveNotification
             });
             
             // hide android's navigation bar

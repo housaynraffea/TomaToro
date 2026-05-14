@@ -1,5 +1,5 @@
 # TomaToro
-TomaToro is a simple & customizable app made for students, using the [Pomodoro technique](https://en.wikipedia.org/wiki/Pomodoro_Technique) (The name 'TomaToro' is inspired by the real life kitchen timer that looks like a tomato, as well as the italian word for tomato, 'Pomodoro').
+TomaToro is a simple & customizable app made for students, using the [Pomodoro technique](https://en.wikipedia.org/wiki/Pomodoro_Technique) (The name 'TomaToro' is lazily inspired by the italian word for tomato, 'Pomodoro').
 
 The app starts with a 'STUDY' state by default (This is not customizable). The app's timer will count down from the current session's amount of minutes. Each session has a 'STUDY'-state and a 'BREAK'-state in which the user can either work or take a break. If enough intervals of sessions have passed, the next 'BREAK'-state will turn from a 'SHORT BREAK' into a 'LONG BREAK', which will then be reset. By default, study sessions are 25 minutes, short breaks are 5 minutes, long breaks are 10 minutes, with a long break interval of 4 sessions. States can be set to be automatically started if the user allows them to (changes from the settings take effect when the current session ends).
 

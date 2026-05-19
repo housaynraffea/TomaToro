@@ -27,6 +27,7 @@ public partial class SettingsPage : ContentPage
         swAutoStartNextBreak.IsToggled = false;
         studyBackgroundColor.PickedColor = Color.FromArgb("#00DDFF");
         breakBackgroundColor.PickedColor = Color.FromArgb("#FF0000");
+        pkNotificationType.SelectedIndex = 0;
     }
 
     void InitializeSettings()

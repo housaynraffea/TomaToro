@@ -17,6 +17,7 @@
 
             <Label
                 Text="Time (minutes)"
+                TextColor="White"
                 HorizontalOptions="Center"/>
             <Grid>
                 <Grid.RowDefinitions>
@@ -32,6 +33,7 @@
                 <!-- Study -->
                 <Label
                     Text="Study"
+                    TextColor="White"
                     Grid.Column="0"
                     Grid.Row="0"
                     HorizontalOptions="Center"/>
@@ -47,6 +49,7 @@
                 <!-- Short Break -->
                 <Label
                     Text="Short Break"
+                    TextColor="White"
                     Grid.Column="1"
                     Grid.Row="0"
                     HorizontalOptions="Center"/>
@@ -62,6 +65,7 @@
                 <!-- Long Break -->
                 <Label
                     Text="Long Break"
+                    TextColor="White"
                     Grid.Column="2"
                     Grid.Row="0"
                     HorizontalOptions="Center"/>
@@ -92,6 +96,7 @@
                 <!-- Long Break Interval -->
                 <Label
                     Text="Long Break Interval"
+                    TextColor="White"
                     Grid.Row="0"
                     Grid.Column="0"
                     VerticalOptions="Center"/>
@@ -108,6 +113,7 @@
                 <!-- Auto-start next study session -->
                 <Label
                     Text="Auto-start next study session"
+                    TextColor="White"
                     Grid.Row="1"
                     Grid.Column="0"
                     VerticalOptions="Center"/>
@@ -120,6 +126,7 @@
                 <!-- Auto-start next break -->
                 <Label
                     Text="Auto-start next break"
+                    TextColor="White"
                     Grid.Row="2"
                     Grid.Column="0"
                     VerticalOptions="Center"/>
@@ -133,6 +140,7 @@
                 <!-- Study Background Color -->
                 <Label 
                     Text="Study Background Color"
+                    TextColor="White"
                     Grid.Row="3"
                     Grid.Column="0"
                     VerticalOptions="Center"/>
@@ -147,6 +155,7 @@
                 <!-- Break Background Color -->
                 <Label
                     Text="Break Background Color"
+                    TextColor="White"
                     Grid.Row="5"
                     Grid.Column="0"
                     VerticalOptions="Center"/>
@@ -170,6 +179,7 @@
                 <!-- Notification type -->
                 <Label
                     Text="Notification type"
+                    TextColor="White"
                     VerticalOptions="Center"
                     Grid.Row="0"
                     Grid.Column="0"/>

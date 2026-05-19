@@ -452,8 +452,8 @@ namespace TomaToro
             {
                 Style = SKPaintStyle.Stroke,
                 Color = (SKColor) new SKColorF(255, 255, 255, 0.75f),
-                StrokeWidth = 12,
-                StrokeCap = SKStrokeCap.Square,
+                StrokeWidth = 18,
+                StrokeCap = SKStrokeCap.Round,
                 IsAntialias = true
             };
 
